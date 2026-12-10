@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthan Tour & Travels | Royal Journey</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#100d0a;
+ color:#fff;
+ font-family:'Poppins',sans-serif;
+}
+:root{--gold:#d7ad60;--cream:#f5e8ce}
+nav{
+ position:fixed;top:0;width:100%;z-index:100;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px 7%;
+ background:rgba(15,12,9,.94);
+ border-bottom:1px solid #8e6b37;
+}
+.logo{
+ font-family:Cinzel,serif;color:var(--gold);
+ font-size:19px;font-weight:bold;
+}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{
+ min-height:100vh;
+ display:flex;align-items:center;
+ padding:130px 9% 80px;
+ background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.25)),
+ url('https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.hero-content{max-width:650px;animation:fade 1.5s}
+.tag{color:var(--gold);letter-spacing:5px;font-size:12px}
+h1{
+ font-family:Cinzel,serif;
+ font-size:clamp(38px,7vw,75px);
+ line-height:1.2;margin:22px 0;
+}
+h1 span{color:var(--gold)}
+.hero p{color:#ddd;line-height:1.9;max-width:500px}
+.btn{
+ display:inline-block;background:var(--gold);
+ color:#170f08;padding:14px 28px;
+ text-decoration:none;font-weight:600;
+ margin-top:28px;border:1px solid var(--gold);
+ transition:.3s;cursor:pointer;
+}
+.btn:hover{background:transparent;color:var(--gold)}
+section{padding:90px 8%}
+.heading{text-align:center;margin-bottom:48px}
+.heading small{color:var(--gold);letter-spacing:4px}
+.heading h2{
+ font-family:Cinzel,serif;
+ font-size:clamp(27px,4vw,42px);
+ margin-top:12px;
+}
+.heading p{color:#aaa;margin-top:12px}
+.destinations{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:25px;
+}
+.destination{
+ position:relative;height:350px;overflow:hidden;
+ border:1px solid #6d522d;
+}
+.destination img{
+ width:100%;height:100%;object-fit:cover;
+ transition:transform .7s;
+}
+.destination:hover img{transform:scale(1.12)}
+.dest-info{
+ position:absolute;bottom:0;width:100%;padding:25px;
+ background:linear-gradient(transparent,rgba(0,0,0,.95));
+}
+.dest-info h3{font-family:Cinzel,serif;color:var(--gold)}
+.dest-info p{font-size:12px;color:#ddd;margin-top:7px}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:50px;
+ background:#19130e;
+}
+.about img{width:100%;height:420px;object-fit:cover}
+.about h2{font-family:Cinzel,serif;color:var(--gold);font-size:35px;margin-bottom:20px}
+.about p{color:#bbb;line-height:2}
+.packages{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:25px;
+}
+.package{
+ background:#1d1711;border:1px solid #584326;
+ overflow:hidden;transition:.3s;
+}
+.package:hover{transform:translateY(-8px);border-color:var(--gold)}
+.package img{width:100%;height:210px;object-fit:cover}
+.package-content{padding:22px}
+.package h3{font-family:Cinzel,serif;color:var(--gold)}
+.package p{font-size:13px;color:#bbb;margin:12px 0;line-height:1.8}
+.package a{color:var(--gold);text-decoration:none;font-size:13px}
+.booking{
+ background:linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.9)),
+ url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1600&q=85') center/cover;
+}
+.booking-box{
+ max-width:750px;margin:auto;padding:35px;
+ background:#18130f;border:1px solid var(--gold);
+}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+input,select,textarea{
+ width:100%;padding:15px;background:#272019;
+ border:1px solid #66502e;color:white;
+ font-family:Poppins;font-size:14px;outline:none;
+}
+textarea{grid-column:span 2;resize:vertical}
+form button{grid-column:span 2}
+#success{
+ display:none;text-align:center;
+ padding:20px;color:var(--gold);
+ line-height:2;
+}
+.contact{text-align:center;background:#17110c}
+.contact h2{font-family:Cinzel,serif;color:var(--gold);font-size:32px}
+.contact p{color:#bbb;margin-top:15px}
+footer{
+ text-align:center;padding:25px;
+ background:#090705;color:#888;font-size:12px;
+ border-top:1px solid #5d4728;
+}
+@keyframes fade{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:650px){
+ nav{padding:15px 5%}
+ nav a{margin-left:9px;font-size:11px}
+ .logo{font-size:14px}
+ .about{grid-template-columns:1fr}
+ section{padding:70px 6%}
+ .booking-box{padding:20px}
+ form{grid-template-columns:1fr}
+ textarea,form button{grid-column:span 1}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">RAJASTHAN ROYAL</div>
+ <div>
+  <a href="#home">Home</a>
+  <a href="#destinations">Places</a>
+  <a href="#packages">Tours</a>
+  <a href="#booking">Book</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">EXPERIENCE THE ROYAL LAND</div>
+  <h1>Discover The <span>Royal</span> Rajasthan</h1>
+  <p>
+   Explore majestic forts, golden deserts, beautiful lakes
+   and unforgettable traditions. Your royal journey begins here.
+  </p>
+  <a href="#packages" class="btn">EXPLORE TOURS →</a>
+ </div>
+</header>
+
+<section id="destinations">
+ <div class="heading">
+  <small>INCREDIBLE DESTINATIONS</small>
+  <h2>Explore Rajasthan</h2>
+  <p>Discover the beauty of the land of kings.</p>
+ </div>
+
+ <div class="destinations">
+  <div class="destination">
+   <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=80">
+   <div class="dest-info"><h3>Jaipur</h3><p>The Pink City</p></div>
+  </div>
+  <div class="destination">
+   <img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=800&q=80">
+   <div class="dest-info"><h3>Udaipur</h3><p>The City of Lakes</p></div>
+  </div>
+  <div class="destination">
+   <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80">
+   <div class="dest-info"><h3>Jaisalmer</h3><p>The Golden City</p></div>
+  </div>
+  <div class="destination">
+   <img src="https://images.unsplash.com/photo-1602643163983-ed0babc39797?auto=format&fit=crop&w=800&q=80">
+   <div class="dest-info"><h3>Jodhpur</h3><p>The Blue City</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="about">
+ <div>
+  <h2>Welcome To Royal Rajasthan</h2>
+  <p>
+   Rajasthan is not just a destination, it's an experience.
+   From royal palaces to peaceful lakes, from colourful
+   markets to the endless Thar Desert, every journey tells
+   a beautiful story.
+   <br><br>
+   Let us help you discover Rajasthan with unforgettable
+   travel experiences and memorable adventures.
+  </p>
+  <a href="#booking" class="btn">PLAN YOUR TRIP</a>
+ </div>
+ <img src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1000&q=85">
+</section>
+
+<section id="packages">
+ <div class="heading">
+  <small>HANDPICKED EXPERIENCES</small>
+  <h2>Our Tour Packages</h2>
+  <p>Find your perfect Rajasthan adventure.</p>
+ </div>
+
+ <div class="packages">
+  <div class="package">
+   <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=80">
+   <div class="package-content">
+    <h3>Jaipur Heritage Tour</h3>
+    <p>Explore Amber Fort, Hawa Mahal and the royal streets of Jaipur.</p>
+    <a href="#booking">BOOK THIS TOUR →</a>
+   </div>
+  </div>
+
+  <div class="package">
+   <img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=800&q=80">
+   <div class="package-content">
+    <h3>Udaipur Escape</h3>
+    <p>Enjoy beautiful lakes, palaces and romantic city views.</p>
+    <a href="#booking">BOOK THIS TOUR →</a>
+   </div>
+  </div>
+
+  <div class="package">
+   <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80">
+   <div class="package-content">
+    <h3>Desert Adventure</h3>
+    <p>Experience golden sand dunes and the beauty of Jaisalmer.</p>
+    <a href="#booking">BOOK THIS TOUR →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="booking" id="booking">
+ <div class="heading">
+  <small>START YOUR JOURNEY</small>
+  <h2>Book Your Royal Trip</h2>
+  <p>Fill in your details to request a tour booking.</p>
+ </div>
+
+ <div class="booking-box">
+  <form id="bookingForm">
+   <input name="name" placeholder="Your Full Name" required>
+   <input name="email" type="email" placeholder="Email Address" required>
+   <select name="destination" required>
+    <option value="">Choose Destination</option>
+    <option>Jaipur</option>
+    <option>Udaipur</option>
+    <option>Jaisalmer</option>
+    <option>Jodhpur</option>
+    <option>Complete Rajasthan Tour</option>
+   </select>
+   <input name="travelers" type="number" min="1" max="50" placeholder="Number of Travellers" required>
+   <input name="date" type="date" required>
+   <select name="style" required>
+    <option value="">Travel Style</option>
+    <option>Family Trip</option>
+    <option>Friends Trip</option>
+    <option>Solo Travel</option>
+    <option>Luxury Trip</option>
+   </select>
+   <textarea name="notes" rows="4" placeholder="Any special requirements?"></textarea>
+   <button type="submit" class="btn">SUBMIT BOOKING REQUEST →</button>
+  </form>
+  <div id="success">
+   <h2>Thank You!</h2>
+   Your booking request has been received on this demo page.
+   <br>Database connection will be added in the next stage.
+  </div>
+ </div>
+</section>
+
+<section class="contact">
+ <h2>Your Journey, Our Responsibility</h2>
+ <p>Discover Rajasthan. Experience Royalty. Create Memories.</p>
+ <a href="#home" class="btn">BACK TO TOP ↑</a>
+</section>
+
+<footer>
+ © 2026 Rajasthan Tour & Travels. All Rights Reserved.
+ <br>Designed for unforgettable journeys.
+</footer>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("bookingForm").style.display="none";
+ document.getElementById("success").style.display="block";
+});
+</script>
+
+</body>
+  </html>
+  
